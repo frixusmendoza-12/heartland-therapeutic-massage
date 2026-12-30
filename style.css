@@ -28,7 +28,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 8px
 .cta .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}.cta h2{margin-bottom:.3em}.cta p{margin:0}.cta+footer,.deep+.cta{border-top:1px solid #ffffff2e}
 .creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}.creds strong{display:block;font-size:20px;color:var(--deep)}
 .faq details{border-bottom:1px solid #06394326}.faq summary{cursor:pointer;font-weight:700;font-size:19px;padding:18px 0;color:var(--deep)}
-.prose h2{font-size:28px;margin:1.5em 0 .5em}.prose h2:first-child{margin-top:0}
+.prose a{overflow-wrap:anywhere}.prose h2{font-size:28px;margin:1.5em 0 .5em}.prose h2:first-child{margin-top:0}
 .reach span{display:block;color:var(--soft)}.reach a{font-size:clamp(20px,2.2vw,25px);font-weight:700;overflow-wrap:anywhere}.reach li{margin-bottom:24px}
 form label{display:block;font-weight:700;margin-bottom:6px}input,textarea{width:100%;font:inherit;color:inherit;background:#fff;padding:13px 16px;border:1px solid #5d7d86;border-radius:12px;margin-bottom:20px}form .note{margin-top:16px}
 footer{padding-block:56px}footer .in{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px 48px}footer strong{font-size:20px;color:#fff}footer a{color:#e4f3f5;display:block;padding-block:6px;text-underline-offset:4px}footer p a{display:inline-block;margin-right:20px}.legal{grid-column:1/-1;max-width:none;font-size:15px;margin:0}.legal a{margin:0 0 0 20px}
