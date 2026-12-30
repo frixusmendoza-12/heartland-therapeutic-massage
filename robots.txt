@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://frixusmendoza-12.github.io/heartland-therapeutic-massage/sitemap.xml
