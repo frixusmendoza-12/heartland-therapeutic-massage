@@ -81,7 +81,7 @@ split("Cupping, free", '<p>Cups placed on the skin create suction to help reliev
 split("Hot stones, free", '<p>Heated stones combined with massage promote deep relaxation and can ease stiffness and tension. Add them to any session at no cost.</p><p><a class="more" href="@/cupping-hot-stone-massage/">More about hot stones</a></p>', img("stones", "Hot stones being used on a client's shoulders")) + cta())
 
 P["testimonials"] = ("Client Reviews | Heartland Massage, Moberly MO", "Read what clients in the Moberly, MO area say about massage with Lindy at Heartland Therapeutic Massage.",
-head("What clients say", "Ranch work, earth work, long weeks: here is how people feel after seeing Lindy.") + f'<section class="band"><div class="in wall">{"".join(map(review, REVIEWS))}</div></section>' + cta())
+head("What clients say", "Rodeo roping, earth work, long weeks: here is how people feel after seeing Lindy.") + f'<section class="band"><div class="in wall">{"".join(map(review, REVIEWS))}</div></section>' + cta())
 
 P["policies"] = ("Appointment & Cancellation Policy | Heartland Massage", "Cancellation fees, late arrivals, and what to do before your massage at Heartland Therapeutic Massage in Moberly, MO.",
 head("Policies", "Life happens. Here is exactly how changes, cancellations, and late arrivals work.") +
