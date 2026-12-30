@@ -1,0 +1,299 @@
+[
+ {
+  "id": "urgent",
+  "words": [
+   "chest pain",
+   "emergency",
+   "911",
+   "numb",
+   "numbness",
+   "sudden",
+   "worst headache",
+   "fever",
+   "can't breathe",
+   "faint",
+   "stroke"
+  ],
+  "a": "That could need medical care before a massage. Please contact a doctor. If it is severe or came on suddenly, call 911."
+ },
+ {
+  "id": "caution",
+  "words": [
+   "pregnant",
+   "pregnancy",
+   "blood thinner",
+   "blood clot",
+   "diabetes",
+   "diabetic",
+   "heart condition",
+   "cancer",
+   "surgery",
+   "skin condition"
+  ],
+  "a": "Please talk to your doctor first, and call Lindy before booking so she knows about it. Cupping and heat are not right for everyone.",
+  "link": [
+   "Call (913) 703-3707",
+   "tel:+19137033707"
+  ]
+ },
+ {
+  "id": "cancel",
+  "words": [
+   "cancel",
+   "cancellation",
+   "reschedule",
+   "no show",
+   "no-show",
+   "miss",
+   "refund"
+  ],
+  "a": "Canceling is free with 24 hours' notice. With less than 24 hours, the fee is $35 or 50% of the session rate, whichever is greater. With less than 2 hours, or a no-show, it is the full session rate.",
+  "link": [
+   "Read the policies",
+   "policies/"
+  ]
+ },
+ {
+  "id": "rates",
+  "chip": "What does it cost?",
+  "words": [
+   "cost",
+   "price",
+   "prices",
+   "pricing",
+   "rate",
+   "rates",
+   "how much",
+   "charge",
+   "fee",
+   "$"
+  ],
+  "a": "Sessions are $62 for 30 minutes, $124 for 60 minutes, $185 for 90 minutes. Cupping and hot stones are free with any session.",
+  "link": [
+   "See rates",
+   "rates-and-services/"
+  ]
+ },
+ {
+  "id": "book",
+  "chip": "How do I book?",
+  "words": [
+   "book",
+   "booking",
+   "schedule",
+   "appointment",
+   "available",
+   "availability",
+   "opening",
+   "reserve",
+   "walk in"
+  ],
+  "a": "You can pick a time online, or call Lindy. All visits are by appointment. A credit card holds your spot, and it is not charged unless the cancellation policy applies.",
+  "link": [
+   "Book online",
+   "https://pocketsuite.io/book/lindy-herbel/items"
+  ]
+ },
+ {
+  "id": "hours",
+  "chip": "When are you open?",
+  "words": [
+   "hours",
+   "open",
+   "close",
+   "closed",
+   "time",
+   "today",
+   "tomorrow",
+   "weekend",
+   "monday",
+   "tuesday",
+   "wednesday",
+   "thursday",
+   "friday",
+   "saturday",
+   "sunday"
+  ],
+  "a": "Hours are Monday, Tuesday, and Thursday 10 am to 6 pm, and Friday 10 am to 1 pm, by appointment only. Closed Wednesday, Saturday, and Sunday. Times are Central.",
+  "link": [
+   "Book online",
+   "https://pocketsuite.io/book/lindy-herbel/items"
+  ]
+ },
+ {
+  "id": "place",
+  "chip": "Where are you?",
+  "words": [
+   "where",
+   "address",
+   "location",
+   "located",
+   "directions",
+   "map",
+   "moberly",
+   "huntsville",
+   "parking"
+  ],
+  "a": "The office is at 538 W Reed St., Moberly, MO 65270.",
+  "link": [
+   "Get directions",
+   "https://www.google.com/maps/search/?api=1&query=538+W+Reed+St+Moberly+MO+65270"
+  ]
+ },
+ {
+  "id": "late",
+  "words": [
+   "late",
+   "running behind",
+   "early"
+  ],
+  "a": "Please plan to arrive 10 to 15 minutes early. If you arrive late, you receive the time that remains and the full rate applies. If you are running behind now, call Lindy.",
+  "link": [
+   "Call (913) 703-3707",
+   "tel:+19137033707"
+  ]
+ },
+ {
+  "id": "first",
+  "words": [
+   "first time",
+   "first visit",
+   "expect",
+   "intake",
+   "form",
+   "prepare",
+   "bring",
+   "new client"
+  ],
+  "a": "Fill out the intake form in your confirmation email or text at least 2 hours ahead, and arrive 10 to 15 minutes early. You and Lindy talk through what hurts before the session starts."
+ },
+ {
+  "id": "cupping",
+  "words": [
+   "cupping",
+   "cups",
+   "hot stone",
+   "hot stones",
+   "stones",
+   "add on",
+   "add-on"
+  ],
+  "a": "Cupping and hot stones are free with any session. Just ask when you arrive. Cupping often leaves round marks that fade within days to a couple of weeks.",
+  "link": [
+   "What to expect",
+   "cupping-hot-stone-massage/"
+  ]
+ },
+ {
+  "id": "head",
+  "words": [
+   "headache",
+   "headaches",
+   "migraine",
+   "migraines"
+  ],
+  "a": "Many clients come in with headaches or migraines. Lindy focuses on the muscles of the head, neck, and shoulders at a pressure that suits you.",
+  "link": [
+   "Headache massage",
+   "headache-migraine-massage/"
+  ]
+ },
+ {
+  "id": "neck",
+  "words": [
+   "neck",
+   "shoulder",
+   "shoulders",
+   "stiff"
+  ],
+  "a": "Head, neck, and shoulder pain is Lindy's specialty. Sessions mix gentle work, stretching, and deep tissue massage.",
+  "link": [
+   "Neck and shoulder massage",
+   "neck-shoulder-pain-massage/"
+  ]
+ },
+ {
+  "id": "body",
+  "words": [
+   "back",
+   "hip",
+   "hips",
+   "leg",
+   "legs",
+   "arm",
+   "foot",
+   "feet",
+   "whole body",
+   "full body",
+   "entire body"
+  ],
+  "a": "Lindy works on the entire body and has experience with a wide variety of conditions. The head, neck, and shoulders are where she really shines."
+ },
+ {
+  "id": "pressure",
+  "words": [
+   "pressure",
+   "deep tissue",
+   "does it hurt",
+   "painful",
+   "relaxing",
+   "gentle"
+  ],
+  "a": "Pressure is up to you, from gentle to deep tissue. Therapeutic massage can involve a little discomfort, but it should never be very painful. Tell Lindy any time you want more or less."
+ },
+ {
+  "id": "often",
+  "words": [
+   "how often",
+   "how many sessions",
+   "monthly"
+  ],
+  "a": "Everyone is different, but generally Lindy recommends at least once a month."
+ },
+ {
+  "id": "tip",
+  "words": [
+   "tip",
+   "tips",
+   "tipping",
+   "gratuity"
+  ],
+  "a": "Tips are appreciated but never expected. The rate covers your session."
+ },
+ {
+  "id": "lindy",
+  "words": [
+   "lindy",
+   "licensed",
+   "license",
+   "certified",
+   "experience",
+   "therapist",
+   "who"
+  ],
+  "a": "Lindy is a Missouri licensed massage therapist (license #2021015211) with a medical massage certification from 2021.",
+  "link": [
+   "Meet Lindy",
+   "about/"
+  ]
+ },
+ {
+  "id": "contact",
+  "words": [
+   "phone",
+   "call",
+   "email",
+   "contact",
+   "talk",
+   "person",
+   "human",
+   "number",
+   "message"
+  ],
+  "a": "You can call Lindy at (913) 703-3707 or email hello@heartlandtherapeuticmassage.com.",
+  "link": [
+   "Contact page",
+   "contact/"
+  ]
+ }
+]
