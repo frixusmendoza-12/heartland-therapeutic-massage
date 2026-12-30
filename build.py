@@ -7,6 +7,8 @@ BASE = "https://frixusmendoza-12.github.io/heartland-therapeutic-massage" if PRE
 BOOK = "https://pocketsuite.io/book/lindy-herbel/items"
 FB = "https://www.facebook.com/profile.php?id=61559729451122"
 IG = "https://www.instagram.com/heartland_therapeutic_massage"
+# Address of the AI backend (see chatbot/README.md). Empty = built-in answers only.
+CHAT_API = ""
 MAIL = "hello@heartlandtherapeuticmassage.com"
 MAP = "https://www.google.com/maps/search/?api=1&query=538+W+Reed+St+Moberly+MO+65270"
 SIZES = {"logo": (480, 242), "lindy": (900, 1069), "lindy-portrait": (800, 1000), "session": (900, 1200), "neck": (720, 480), "cupping": (720, 480), "stones": (1000, 677)}
@@ -115,11 +117,37 @@ P["privacy-policy"] = ("Privacy Policy | Heartland Therapeutic Massage", "How He
 head("Privacy policy", "Last updated December 30, 2026") + f"""<section class="band"><div class="in narrow prose">
 <p>This policy covers the website of Heartland Therapeutic Massage LLC, 538 W Reed St., Moberly, MO 65270.</p>
 <h2>What this website collects</h2><p>This website does not set cookies, show ads, or use tracking pixels. It has no accounts and stores nothing you type. The contact form only opens a draft in your own email app.</p>
+<h2>Chat assistant</h2><p>%%CHAT%%</p>
 <h2>When you contact us</h2><p>If you call, text, or email, we receive the details you choose to share and use them to answer you and provide our services. Please do not send private health details by email.</p>
 <h2>Booking</h2><p>Online booking, intake forms, and card details are handled through PocketSuite, a separate service with its own privacy policy. We use what you enter there to manage your appointments and provide safe care.</p>
 <h2>Other services</h2><p>The company that hosts this website, and Google, which supplies its fonts, receive technical details such as your IP address when a page loads. Links to Google Maps, Facebook, Instagram, and other websites follow those companies' own policies.</p>
 <h2>Sharing</h2><p>We do not sell your personal information. We share it only with services that help us run the business, or when the law requires it.</p>
 <h2>Your choices</h2><p>To ask what information we hold about you, or to have it corrected or deleted, email <a href="mailto:{MAIL}">{MAIL}</a> or call <a href="tel:+19137033707">(913) 703-3707</a>. We may need to keep some records by law.</p></div></section>""")
+
+# The chat window and the AI backend both use these answers (written to chat-data.json).
+# First entry is checked first, so urgent symptoms always win.
+TOPICS = [
+ {"id": "urgent", "words": ["chest pain", "emergency", "911", "numb", "numbness", "sudden", "worst headache", "fever", "can't breathe", "faint", "stroke"], "a": "That could need medical care before a massage. Please contact a doctor. If it is severe or came on suddenly, call 911."},
+ {"id": "caution", "words": ["pregnant", "pregnancy", "blood thinner", "blood clot", "diabetes", "diabetic", "heart condition", "cancer", "surgery", "skin condition"], "a": "Please talk to your doctor first, and call Lindy before booking so she knows about it. Cupping and heat are not right for everyone.", "link": ["Call (913) 703-3707", "tel:+19137033707"]},
+ {"id": "rates", "chip": "What does it cost?", "words": ["cost", "price", "prices", "pricing", "rate", "rates", "how much", "charge", "fee", "$"], "a": "Sessions are " + ", ".join(f"{p} for {m} minutes" for m, p, _ in PRICES) + ". Cupping and hot stones are free with any session.", "link": ["See rates", "rates-and-services/"]},
+ {"id": "book", "chip": "How do I book?", "words": ["book", "booking", "schedule", "appointment", "available", "availability", "opening", "reserve", "walk in"], "a": "You can pick a time online, or call Lindy. All visits are by appointment. A credit card holds your spot, and it is not charged unless the cancellation policy applies.", "link": ["Book online", BOOK]},
+ {"id": "hours", "chip": "When are you open?", "words": ["hours", "open", "close", "closed", "time", "today", "tomorrow", "weekend", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"], "a": "Hours are Monday, Tuesday, and Thursday 10 am to 6 pm, and Friday 10 am to 1 pm, by appointment only. Closed Wednesday, Saturday, and Sunday. Times are Central.", "link": ["Book online", BOOK]},
+ {"id": "place", "chip": "Where are you?", "words": ["where", "address", "location", "located", "directions", "map", "moberly", "huntsville", "parking"], "a": "The office is at 538 W Reed St., Moberly, MO 65270.", "link": ["Get directions", MAP]},
+ {"id": "cancel", "words": ["cancel", "cancellation", "reschedule", "no show", "no-show", "miss", "refund"], "a": "Canceling is free with 24 hours' notice. With less than 24 hours, the fee is $35 or 50% of the session rate, whichever is greater. With less than 2 hours, or a no-show, it is the full session rate.", "link": ["Read the policies", "policies/"]},
+ {"id": "late", "words": ["late", "running behind", "early"], "a": "Please plan to arrive 10 to 15 minutes early. If you arrive late, you receive the time that remains and the full rate applies. If you are running behind now, call Lindy.", "link": ["Call (913) 703-3707", "tel:+19137033707"]},
+ {"id": "first", "words": ["first time", "first visit", "expect", "intake", "form", "prepare", "bring", "new client"], "a": "Fill out the intake form in your confirmation email or text at least 2 hours ahead, and arrive 10 to 15 minutes early. You and Lindy talk through what hurts before the session starts."},
+ {"id": "cupping", "words": ["cupping", "cups", "hot stone", "hot stones", "stones", "add on", "add-on"], "a": "Cupping and hot stones are free with any session. Just ask when you arrive. Cupping often leaves round marks that fade within days to a couple of weeks.", "link": ["What to expect", "cupping-hot-stone-massage/"]},
+ {"id": "head", "words": ["headache", "headaches", "migraine", "migraines"], "a": "Many clients come in with headaches or migraines. Lindy focuses on the muscles of the head, neck, and shoulders at a pressure that suits you.", "link": ["Headache massage", "headache-migraine-massage/"]},
+ {"id": "neck", "words": ["neck", "shoulder", "shoulders", "stiff"], "a": "Head, neck, and shoulder pain is Lindy's specialty. Sessions mix gentle work, stretching, and deep tissue massage.", "link": ["Neck and shoulder massage", "neck-shoulder-pain-massage/"]},
+ {"id": "body", "words": ["back", "hip", "hips", "leg", "legs", "arm", "foot", "feet", "whole body", "full body", "entire body"], "a": FAQ[1][1].replace("I work", "Lindy works").replace("No, ", "").replace("I really shine", "she really shines").replace("and have experience", "and has experience")},
+ {"id": "pressure", "words": ["pressure", "deep tissue", "does it hurt", "painful", "relaxing", "gentle"], "a": "Pressure is up to you, from gentle to deep tissue. Therapeutic massage can involve a little discomfort, but it should never be very painful. Tell Lindy any time you want more or less."},
+ {"id": "often", "words": ["how often", "how many sessions", "monthly"], "a": "Everyone is different, but generally Lindy recommends at least once a month."},
+ {"id": "tip", "words": ["tip", "tips", "tipping", "gratuity"], "a": "Tips are appreciated but never expected. The rate covers your session."},
+ {"id": "lindy", "words": ["lindy", "licensed", "license", "certified", "experience", "therapist", "who"], "a": "Lindy is a Missouri licensed massage therapist (license #2021015211) with a medical massage certification from 2021.", "link": ["Meet Lindy", "about/"]},
+ {"id": "contact", "words": ["phone", "call", "email", "contact", "talk", "person", "human", "number", "message"], "a": "You can call Lindy at (913) 703-3707 or email " + MAIL + ".", "link": ["Contact page", "contact/"]},
+]
+CHAT_PRIVACY = ("Messages you type in the chat are sent to our chat service, which runs on Cloudflare, and to Anthropic, whose Claude AI writes the replies. We do not save the chats, but those companies may keep them for a limited time under their own policies. Please do not share private health details in the chat." if CHAT_API else
+ "The chat assistant answers from a list built into this website. What you type there stays in your browser and is gone when you leave the page.")
 
 NAV = [("about", "About"), ("rates-and-services", "Rates"), ("testimonials", "Reviews"), ("policies", "Policies"), ("contact", "Contact")]
 BUSINESS = {"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "@id": DOMAIN + "/#business", "name": "Heartland Therapeutic Massage", "url": DOMAIN + "/", "telephone": "+1-913-703-3707", "email": MAIL, "image": BASE + "/img/share.jpg", "priceRange": "$62-$185",
@@ -145,7 +173,7 @@ def page(slug, title, desc, body):
 <div><a href="@/headache-migraine-massage/">Headaches and migraines</a><a href="@/neck-shoulder-pain-massage/">Neck and shoulder pain</a><a href="@/cupping-hot-stone-massage/">Cupping and hot stones</a><a href="{BOOK}">Book a massage</a></div>
 <div><a href="{MAP}">538 W Reed St., Moberly, MO 65270</a><a href="tel:+19137033707">(913) 703-3707</a><a href="mailto:{MAIL}">Email Lindy</a></div>
 <p class="legal">© 2026 Heartland Therapeutic Massage LLC <a href="@/privacy-policy/">Privacy policy</a><a href="{DOMAIN}/terms-conditions">Terms</a></p></div></footer>
-<div class="bar"><a href="tel:+19137033707">Call</a><a href="{BOOK}">Book now</a></div></body></html>"""
+<div class="bar"><a href="tel:+19137033707">Call</a><a href="{BOOK}">Book now</a></div><script src="@/chat.js" data-root="@/" data-api="{CHAT_API}" defer></script></body></html>""".replace("%%CHAT%%", CHAT_PRIVACY)
     # the 404 page can be served from any depth, so it needs full links
     root = BASE if slug == "404" else (".." if slug else ".")
     f = os.path.join(OUT, "404.html" if slug == "404" else os.path.join(slug, "index.html"))
@@ -154,5 +182,6 @@ def page(slug, title, desc, body):
 
 for slug, (t, d, b) in P.items(): page(slug, t, d, b)
 page("404", "Page Not Found | Heartland Therapeutic Massage", "This page could not be found.", head("That page isn't here", "It may have moved. Try the menu above, or book a massage below.") + cta())
+json.dump(TOPICS, open(os.path.join(OUT, "chat-data.json"), "w", encoding="utf-8"), indent=1)
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f"<url><loc>{BASE}/{s + '/' if s else ''}</loc></url>" for s in P) + '</urlset>\n')
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
